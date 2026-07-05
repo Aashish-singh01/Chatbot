@@ -1,5 +1,4 @@
-import { useState, useContext, useEffect, useRef } from "react";
-import AuthContext from "../context/AuthContext";
+import { useState, useEffect, useRef } from "react";
 import { chatSend, clearChat, clearMemory, getMemory } from "../api/api.js";
 import MemoryPanel from "./MemoryPanel";
 
@@ -59,7 +58,6 @@ const SendIcon = ({ className = "h-5 w-5" }) => (
 );
 
 const ChatScreen = () => {
-  const { email } = useContext(AuthContext);
   const [messages, setMessages] = useState([
     {
       type: "bot",
@@ -187,11 +185,6 @@ const ChatScreen = () => {
               <div className="truncate text-xl font-semibold tracking-[-0.02em] text-[#111827] dark:text-[#f5edf7]">
                 Intelligent Chat
               </div>
-              {email && (
-                <div className="truncate text-xs text-[#9ca3af] dark:text-[#b8a9bd]">
-                  {email}
-                </div>
-              )}
             </div>
           </div>
 

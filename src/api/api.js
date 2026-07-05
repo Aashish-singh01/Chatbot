@@ -53,27 +53,6 @@ const buildOllamaMessages = (message) => {
   ];
 };
 
-export const authSendOtp = async (email) => ({
-  status: 'disabled',
-  email,
-});
-
-export const authVerifyOtp = async (email) => ({
-  status: 'disabled',
-  email,
-  userId: 'guest-user',
-});
-
-export const authLogout = async () => ({
-  status: 'logged_out',
-});
-
-export const authGetMe = async () => ({
-  logged_in: true,
-  email: 'Guest User',
-  userId: 'guest-user',
-});
-
 export const chatSend = async (message) => {
   try {
     const response = await fetch(`${OLLAMA_BASE_URL}/api/chat`, {
